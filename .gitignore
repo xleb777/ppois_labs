@@ -1,12 +1,27 @@
+# Build and test artifacts
 build/
-.idea/
+lab1/build/
+lab1/build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+Testing/
+*.gcda
+*.gcno
+*.gcov
+coverage.xml
+coverage.html
+
+# Generated documentation
+lab1/docs/generated/
+
+# IDE / editor files
 .vscode/
+.idea/
 .vs/
 *.user
 *.suo
-*.exe
 *.obj
-*.gcda
-*.gcno
+*.exe
 .DS_Store
 core

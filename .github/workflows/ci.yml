@@ -1,0 +1,121 @@
+name: C++ CI and release
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install quality tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++ cppcheck doxygen graphviz gcovr
+
+      - name: Configure
+        run: >-
+          cmake -S lab1 -B lab1/build
+          -DCMAKE_BUILD_TYPE=Debug
+          -DENABLE_COVERAGE=ON
+          -DBUILD_DOCS=ON
+
+      - name: Build
+        run: cmake --build lab1/build --parallel
+
+      - name: Unit and CLI tests
+        run: ctest --test-dir lab1/build --output-on-failure
+
+      - name: Verify line coverage is above 90 percent
+        run: |
+          gcovr --root . --filter 'lab1/(include|src)/' \
+            --exclude-unreachable-branches \
+            --print-summary --xml-pretty --xml coverage.xml \
+            --html-details coverage.html --fail-under-line 91
+
+      - name: Static analysis
+        run: >-
+          cppcheck --enable=warning,performance,portability
+          --error-exitcode=1 --language=c++ --std=c++17
+          --suppress=missingIncludeSystem --suppress=missingInclude
+          -Ilab1/include
+          lab1/app lab1/include lab1/src
+
+      - name: Generate Doxygen documentation
+        run: cmake --build lab1/build --target docs
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab1-quality-reports
+          path: |
+            coverage.xml
+            coverage.html
+            lab1/docs/generated/html
+          if-no-files-found: warn
+
+
+  windows-build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure with Visual Studio
+        run: cmake -S lab1 -B lab1/build-windows -G "Visual Studio 17 2022" -A x64
+
+      - name: Build
+        run: cmake --build lab1/build-windows --config Release --parallel
+
+      - name: Run tests on Windows
+        run: ctest --test-dir lab1/build-windows -C Release --output-on-failure
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: quality
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure release build
+        run: >-
+          cmake -S lab1 -B lab1/build-release
+          -DCMAKE_BUILD_TYPE=Release
+          -DBUILD_TESTING=OFF
+          -DBUILD_DOCS=OFF
+
+      - name: Build application
+        run: cmake --build lab1/build-release --target lab1_app --parallel
+
+      - name: Package application
+        run: |
+          cmake --install lab1/build-release --prefix stage
+          cat > stage/README.txt <<'DOC'
+          Лабораторная работа №1 — Вектор и множество
+
+          Запуск на совместимой Linux-системе:
+            ./bin/lab1_app
+
+          Приложение собрано в Release-режиме и не требует IDE.
+          DOC
+          cd stage
+          tar -czf ../lab1-vector-set-linux-x86_64.tar.gz .
+
+      - name: Publish release artifact
+        uses: softprops/action-gh-release@v2
+        with:
+          files: lab1-vector-set-linux-x86_64.tar.gz
+          generate_release_notes: true
