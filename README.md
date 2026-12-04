@@ -327,6 +327,7 @@ gcovr --root . --filter 'lab1/(include|src)/' \
   --exclude-unreachable-branches \
   --print-summary \
   --fail-under-line 91
+```
 
 В Windows локальное измерение этой командой возможно при использовании GCC/MinGW и установленного GCOVR. Для стандартной сборки MSVC рекомендуется использовать автоматическую проверку покрытия в GitHub Actions.
 
@@ -348,7 +349,7 @@ https://www.doxygen.nl/download.html
 
 ```powershell
 doxygen --version
-```
+
 
 ### 6.2. Генерация документации на Windows
 
