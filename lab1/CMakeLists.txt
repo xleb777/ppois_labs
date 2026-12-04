@@ -78,10 +78,11 @@ if(ENABLE_COVERAGE AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
 endif()
 
 if(BUILD_DOCS)
-    find_package(Doxygen REQUIRED)
+    find_program(DOXYGEN_EXECUTABLE NAMES doxygen REQUIRED)
+
     add_custom_target(docs
-        COMMAND ${DOXYGEN_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile
-        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+        COMMAND "${DOXYGEN_EXECUTABLE}" "Doxyfile"
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
         COMMENT "Генерация документации Doxygen"
         VERBATIM
     )
