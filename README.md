@@ -297,19 +297,36 @@ ctest --test-dir lab1/build -N
 
 В GitHub Actions настроен порог покрытия исходного кода классов `Vector` и `Set<T>` — **не менее 91%**.
 
-Локальное измерение с GCC:
+### Проверка покрытия unit-тестов из консоли
+
+Покрытие считается через **gcovr** (как в CI).  
+Порог: **не менее 91%** строк в `lab1/include` и `lab1/src`.
+
+#### Linux / WSL
 
 ```bash
-cmake -S lab1 -B lab1/build-coverage \
-  -DCMAKE_BUILD_TYPE=Debug -DENABLE_COVERAGE=ON
+# из корня репозитория
+cd "/path/to/ppois_labs"
 
+# если папка сборки уже существовала (особенно после Windows) — удалить
+rm -rf lab1/build-coverage
+
+# 1. Конфигурация с включённым покрытием
+cmake -S lab1 -B lab1/build-coverage \
+  -DCMAKE_BUILD_TYPE=Debug \
+  -DENABLE_COVERAGE=ON
+
+# 2. Сборка
 cmake --build lab1/build-coverage --parallel
 
+# 3. Запуск тестов
 ctest --test-dir lab1/build-coverage --output-on-failure
 
+# 4. Проверка покрытия (упадёт, если меньше 91%)
 gcovr --root . --filter 'lab1/(include|src)/' \
-  --exclude-unreachable-branches --print-summary --fail-under-line 91
-```
+  --exclude-unreachable-branches \
+  --print-summary \
+  --fail-under-line 91
 
 В Windows локальное измерение этой командой возможно при использовании GCC/MinGW и установленного GCOVR. Для стандартной сборки MSVC рекомендуется использовать автоматическую проверку покрытия в GitHub Actions.
 
