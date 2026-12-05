@@ -305,8 +305,7 @@ ctest --test-dir lab1/build -N
 #### Linux / WSL
 
 ```bash
-# из корня репозитория
-cd "/path/to/ppois_labs"
+cd "/mnt/c/Users/Ksusha/Desktop/учеба/сем 3/ппоис/лабы"
 
 # если папка сборки уже существовала (особенно после Windows) — удалить
 rm -rf lab1/build-coverage
