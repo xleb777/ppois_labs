@@ -25,3 +25,5 @@ lab1/docs/generated/
 *.exe
 .DS_Store
 core
+/lab1/build/
+/lab1/build-win/

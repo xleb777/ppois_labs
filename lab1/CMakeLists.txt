@@ -19,7 +19,10 @@ option(BUILD_DOCS "Создать документацию Doxygen" OFF)
 
 include(CTest)
 
-add_library(lab1_core src/Vector.cpp)
+add_library(lab1_core
+    src/Vector.cpp
+    src/Set.cpp
+)
 target_include_directories(lab1_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_features(lab1_core PUBLIC cxx_std_17)
 
