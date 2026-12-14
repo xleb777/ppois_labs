@@ -1,0 +1,7 @@
+/build/
+/build-coverage/
+/build-release/
+/docs/html/
+*.gcda
+*.gcno
+*.gcov
