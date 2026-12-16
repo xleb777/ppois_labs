@@ -188,6 +188,7 @@ ctest --test-dir build/lab2 --output-on-failure
 Покрытие строк (Linux, GCC):
 
 ```bash
+cd "/mnt/c/Users/Ksusha/Desktop/учеба/сем 3/ппоис/лабы"
 cmake -S lab2 -B build/lab2-coverage \
   -DCMAKE_BUILD_TYPE=Debug \
   -DBUILD_TESTING=ON \
