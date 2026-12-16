@@ -194,15 +194,8 @@ cmake -S lab2 -B build/lab2-coverage \
   -DCMAKE_BUILD_TYPE=Debug \
   -DBUILD_TESTING=ON \
   -DENABLE_COVERAGE=ON
-cmake --build build/lab2-coverage --parallel
-ctest --test-dir build/lab2-coverage --output-on-failure
-gcovr --root lab2 \
-  --filter 'include/.*' \
-  --filter 'src/.*' \
-  --exclude 'tests/.*' \
-  --exclude 'app/.*' \
-  --print-summary \
-  --fail-under-line 90
+gcovr --root . --filter 'lab2/include/.*' --filter 'lab2/src/.*' --exclude 'lab2/tests/.*' --exclude 'lab2/app/.*' --print-summary --fail-under-line 90 build/lab2-coverage
+
 ```
 
 Последняя команда возвращает ненулевой код, если покрытие строк исходников ниже 90%. Это делает порог проверяемым условием CI, а не декларацией в документации. Для MSVC эта команда с `gcovr` не предназначена; на Windows запускаются сборка и тесты, а порог покрытия проверяется в Linux job CI.
