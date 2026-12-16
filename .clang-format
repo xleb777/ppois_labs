@@ -1,11 +1,10 @@
 BasedOnStyle: Google
 Language: Cpp
-Standard: c++17
+ColumnLimit: 100
 IndentWidth: 4
-ColumnLimit: 110
-AllowShortFunctionsOnASingleLine: Empty
-AllowShortIfStatementsOnASingleLine: Never
-BreakBeforeBraces: Attach
+ContinuationIndentWidth: 4
 DerivePointerAlignment: false
 PointerAlignment: Left
-SortIncludes: true
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+SortIncludes: CaseSensitive
