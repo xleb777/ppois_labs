@@ -182,7 +182,8 @@ Unit-тесты проверяют корректные и ошибочные с
 ```bash
 cmake -S lab2 -B build/lab2 -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON
 cmake --build build/lab2 --parallel
-ctest --test-dir build/lab2 --output-on-failure
+ctest --test-dir build/lab2 -C Debug --output-on-failure
+
 ```
 
 Покрытие строк (Linux, GCC):
