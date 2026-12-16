@@ -46,7 +46,8 @@ jobs:
         run: ctest --test-dir build/lab2 --output-on-failure
 
       - name: Enforce minimum 90 percent line coverage
-        run: gcovr --root lab2 --filter 'include/.*' --filter 'src/.*' --exclude 'tests/.*' --exclude 'app/.*' --print-summary --fail-under-line 90
+        run: gcovr --root . --filter 'lab2/include/.*' --filter 'lab2/src/.*' --exclude 'lab2/tests/.*' --exclude 'lab2/app/.*' --print-summary --fail-under-line 90 build/lab2
+
 
       - name: Generate Doxygen HTML documentation
         working-directory: lab2
