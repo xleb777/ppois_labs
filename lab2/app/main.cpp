@@ -5,6 +5,11 @@
 #include <limits>
 #include <stdexcept>
 #include <string>
+#ifdef _WIN32
+#define NOMINMAX
+#include <windows.h>
+#endif
+
 
 namespace {
 
@@ -47,6 +52,10 @@ std::string read_line(const std::string& prompt) {
 }  // namespace
 
 int main() {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
     try {
         sports_club::SportsClub club("Атлет", 30);
         bool running = true;
