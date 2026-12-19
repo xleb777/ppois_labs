@@ -30,6 +30,9 @@ jobs:
       - name: Check patch whitespace
         run: git diff --check
 
+      - name: Check one-class-per-file and assignment thresholds
+        run: python3 lab2/tools/check_structure.py
+
       - name: Static analysis with Cppcheck
         run: cppcheck --enable=warning,performance,portability --error-exitcode=1 --std=c++17 -Ilab2/include lab2/include lab2/src lab2/app lab2/tests
 
