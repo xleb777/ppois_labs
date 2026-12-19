@@ -27,3 +27,9 @@ lab1/docs/generated/
 core
 /lab1/build/
 /lab1/build-win/
+
+lab2/build/
+lab2/build-*/
+lab2/docs/generated/
+/lab2/build/
+/lab2/build-win/
